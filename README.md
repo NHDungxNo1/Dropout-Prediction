@@ -1,4 +1,3 @@
-# Dropout-Prediction
 # 🎓 Student Dropout Prediction
 
 Predicting which online learners are likely to **withdraw from a course**, so instructors can step in before it's too late.
@@ -56,3 +55,38 @@ The project uses the [Open University Learning Analytics Dataset (OULAD)](https:
 3. **EDA and preprocessing.** Log-transform the skewed features, winsorize outliers, drop features that are highly correlated with each other (|r| > 0.8), one-hot encode the categoricals, and standardize.
 4. **Modeling.** Start with a Logistic Regression baseline, add class-weight tuning, then compare against Random Forest and XGBoost.
 5. **Evaluation.** Precision/recall tables across thresholds, ROC curves, cross-validation, and false-negative error analysis.
+
+## 💡 Key insights
+
+- **Engagement drops before a student withdraws.** Declining platform activity, assessment inactivity and late registration were the strongest predictors, so instructors can watch for them as early warning signs.
+- **Tuning the threshold matters more than switching models.** Lowering the cutoff from 0.5 to 0.3 raised XGBoost recall from **71% to 86%**, while precision fell from 73% to 65%. When missing an at-risk student is costly, the cutoff is a business decision, not just a modeling detail.
+- **Class weighting is a cheap fix for imbalance.** Balanced Logistic Regression came within 0.04 ROC-AUC of XGBoost while staying fully interpretable.
+
+## 📁 Repository structure
+
+```
+├── DROP_OUT_PRED.ipynb   # end-to-end notebook: cleaning → features → EDA → models → evaluation
+├── requirements.txt
+└── README.md
+```
+
+## ▶️ How to run
+
+```bash
+git clone https://github.com/NHDungxNo1/Dropout-Prediction.git
+cd Dropout-Prediction
+pip install -r requirements.txt
+# download OULAD and put the four CSVs in ./dataset/
+jupyter lab DROP_OUT_PRED.ipynb
+```
+
+## ⚠️ Limitations and next steps
+
+- The data comes from one UK online university (OULAD), so results may not carry over to other schools or in-person courses.
+- Features are aggregated over the whole course. **Next:** predict at fixed checkpoints (e.g., week 4 and week 8) so warnings come earlier.
+- **Next:** SHAP values for per-student explanations, and a simple dashboard that lists flagged students for instructors.
+
+## 👤 Author
+
+**Vincent (Dung Hoang) Ngo**, Data Science & Finance, Arizona State University
+[LinkedIn](http://linkedin.com/in/hoangdungngo) · [GitHub](https://github.com/NHDungxNo1)
